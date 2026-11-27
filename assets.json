@@ -1,0 +1,268 @@
+{
+  "_comment": "Every file sense-deps publishes. A release is a GitHub release of this repo, tagged `tag`; each asset is a file attached to it. `copy` assets are the upstream file byte for byte (sha256 is upstream's); `repack` assets are rebuilt from a signed upstream package by `go run . build`, and their sha256 is the published file's. See README.md.",
+  "releases": [
+    {
+      "tag": "onnxruntime-v1.31.1",
+      "title": "onnxruntime 1.31.1",
+      "notes": "ONNX Runtime 1.31.1 (MIT, Microsoft), repackaged from Microsoft's signed NuGet packages Microsoft.ML.OnnxRuntime 1.31.1 and Microsoft.ML.OnnxRuntime.Gpu.Linux 1.31.1 (published 2026-10-28) in the layout of the upstream GitHub release tarballs, which have been unreachable since 2026-11-17. The libraries are Microsoft's files unchanged; only the archive around them is new. The CUDA build is CUDA 13: the NuGet package has no CUDA 12 build.",
+      "assets": [
+        {
+          "name": "onnxruntime-linux-x64-1.31.1.tgz",
+          "sha256": "67ffe9df0e5bae1bd8f3215768c464db536b44b6fe85e0e6bb6a1fce498fe624",
+          "size": 11413374,
+          "repack": {
+            "package": "nuget-cpu",
+            "root": "onnxruntime-linux-x64-1.31.1",
+            "files": [
+              {
+                "from": "runtimes/linux-x64/native/libonnxruntime.so",
+                "to": "lib/libonnxruntime.so.1.31.1",
+                "mode": "0755"
+              },
+              {
+                "from": "runtimes/linux-x64/native/libonnxruntime_providers_shared.so",
+                "to": "lib/libonnxruntime_providers_shared.so",
+                "mode": "0755"
+              },
+              {
+                "from": "LICENSE",
+                "to": "LICENSE"
+              },
+              {
+                "from": "ThirdPartyNotices.txt",
+                "to": "ThirdPartyNotices.txt"
+              }
+            ],
+            "links": [
+              {
+                "name": "lib/libonnxruntime.so.1",
+                "target": "libonnxruntime.so.1.31.1"
+              },
+              {
+                "name": "lib/libonnxruntime.so",
+                "target": "libonnxruntime.so.1"
+              }
+            ],
+            "texts": [
+              {
+                "to": "VERSION_NUMBER",
+                "content": "1.31.1\n"
+              }
+            ]
+          }
+        },
+        {
+          "name": "onnxruntime-linux-aarch64-1.31.1.tgz",
+          "sha256": "6f4b8bd6199aa6c51d5bd493cfcd96b33bc8f552f6d2afc8aac337765d15d174",
+          "size": 10453595,
+          "repack": {
+            "package": "nuget-cpu",
+            "root": "onnxruntime-linux-aarch64-1.31.1",
+            "files": [
+              {
+                "from": "runtimes/linux-arm64/native/libonnxruntime.so",
+                "to": "lib/libonnxruntime.so.1.31.1",
+                "mode": "0755"
+              },
+              {
+                "from": "runtimes/linux-arm64/native/libonnxruntime_providers_shared.so",
+                "to": "lib/libonnxruntime_providers_shared.so",
+                "mode": "0755"
+              },
+              {
+                "from": "LICENSE",
+                "to": "LICENSE"
+              },
+              {
+                "from": "ThirdPartyNotices.txt",
+                "to": "ThirdPartyNotices.txt"
+              }
+            ],
+            "links": [
+              {
+                "name": "lib/libonnxruntime.so.1",
+                "target": "libonnxruntime.so.1.31.1"
+              },
+              {
+                "name": "lib/libonnxruntime.so",
+                "target": "libonnxruntime.so.1"
+              }
+            ],
+            "texts": [
+              {
+                "to": "VERSION_NUMBER",
+                "content": "1.31.1\n"
+              }
+            ]
+          }
+        },
+        {
+          "name": "onnxruntime-osx-arm64-1.31.1.tgz",
+          "sha256": "2a5ff4b116085093b19a371b953c27a53ac6cb0ebbe397bc6eade860df7ff98c",
+          "size": 12948953,
+          "repack": {
+            "package": "nuget-cpu",
+            "root": "onnxruntime-osx-arm64-1.31.1",
+            "files": [
+              {
+                "from": "runtimes/osx-arm64/native/libonnxruntime.dylib",
+                "to": "lib/libonnxruntime.1.31.1.dylib",
+                "mode": "0755"
+              },
+              {
+                "from": "LICENSE",
+                "to": "LICENSE"
+              },
+              {
+                "from": "ThirdPartyNotices.txt",
+                "to": "ThirdPartyNotices.txt"
+              }
+            ],
+            "links": [
+              {
+                "name": "lib/libonnxruntime.1.dylib",
+                "target": "libonnxruntime.1.31.1.dylib"
+              },
+              {
+                "name": "lib/libonnxruntime.dylib",
+                "target": "libonnxruntime.1.31.1.dylib"
+              }
+            ],
+            "texts": [
+              {
+                "to": "VERSION_NUMBER",
+                "content": "1.31.1\n"
+              }
+            ]
+          }
+        },
+        {
+          "name": "onnxruntime-linux-x64-gpu_cuda13-1.31.1.tgz",
+          "sha256": "46aec7af4f3143d4f33bbbf449c77e8da8d5073d2d4ef435550af82dcea517eb",
+          "size": 244731742,
+          "repack": {
+            "package": "nuget-gpu-linux",
+            "root": "onnxruntime-linux-x64-gpu_cuda13-1.31.1",
+            "files": [
+              {
+                "from": "runtimes/linux-x64/native/libonnxruntime.so",
+                "to": "lib/libonnxruntime.so.1.31.1",
+                "mode": "0755"
+              },
+              {
+                "from": "runtimes/linux-x64/native/libonnxruntime_providers_shared.so",
+                "to": "lib/libonnxruntime_providers_shared.so",
+                "mode": "0755"
+              },
+              {
+                "from": "runtimes/linux-x64/native/libonnxruntime_providers_cuda.so",
+                "to": "lib/libonnxruntime_providers_cuda.so",
+                "mode": "0755"
+              },
+              {
+                "from": "runtimes/linux-x64/native/libonnxruntime_providers_tensorrt.so",
+                "to": "lib/libonnxruntime_providers_tensorrt.so",
+                "mode": "0755"
+              },
+              {
+                "from": "LICENSE",
+                "to": "LICENSE"
+              }
+            ],
+            "links": [
+              {
+                "name": "lib/libonnxruntime.so.1",
+                "target": "libonnxruntime.so.1.31.1"
+              },
+              {
+                "name": "lib/libonnxruntime.so",
+                "target": "libonnxruntime.so.1"
+              }
+            ],
+            "texts": [
+              {
+                "to": "VERSION_NUMBER",
+                "content": "1.31.1\n"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "tag": "llama.cpp-b11429",
+      "title": "llama.cpp b11429",
+      "notes": "llama.cpp release b11429 (MIT, the ggml authors): the upstream release files from github.com/ggml-org/llama.cpp, byte for byte.",
+      "assets": [
+        {
+          "name": "llama-b11429-bin-ubuntu-x64.tar.gz",
+          "sha256": "f6d25dde8f51133143d1453da4fd5f73b145127177612a283bf7995957af3392",
+          "size": 17693462,
+          "copy": {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-ubuntu-x64.tar.gz"
+          }
+        },
+        {
+          "name": "llama-b11429-bin-ubuntu-vulkan-x64.tar.gz",
+          "sha256": "632c4e98feba2b94407a2130e3133e0c3aefb0ea1ab41337e926d8bfafdd0b74",
+          "size": 31636673,
+          "copy": {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-ubuntu-vulkan-x64.tar.gz"
+          }
+        },
+        {
+          "name": "llama-b11429-bin-ubuntu-cuda-13.4-x64.tar.gz",
+          "sha256": "8082b7eaa74a714c9fecca19128f751c8e32da763ee8096b8ad1e824da7621d3",
+          "size": 152519318,
+          "copy": {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-ubuntu-cuda-13.4-x64.tar.gz"
+          }
+        },
+        {
+          "name": "llama-b11429-bin-ubuntu-vulkan-arm64.tar.gz",
+          "sha256": "702d99c4219b4314cc6d3b10fb41ae96cbfc68226305c2681269dfb51487af34",
+          "size": 24845090,
+          "copy": {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-ubuntu-vulkan-arm64.tar.gz"
+          }
+        },
+        {
+          "name": "llama-b11429-bin-macos-arm64.tar.gz",
+          "sha256": "740288ec6887be94280a5dfa25b5e23a78285cab104519e6c7e218904ee82459",
+          "size": 11971406,
+          "copy": {
+            "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11429/llama-b11429-bin-macos-arm64.tar.gz"
+          }
+        }
+      ]
+    },
+    {
+      "tag": "llama-cpp-builder-v0.6.0",
+      "title": "llama-cpp-builder v0.6.0",
+      "notes": "The Linux arm64 CPU build of llama.cpp from github.com/hybridgroup/llama-cpp-builder release v0.6.0, byte for byte. The libraries are llama.cpp (MIT, the ggml authors).",
+      "assets": [
+        {
+          "name": "llama-v0.6.0-bin-ubuntu-cpu-arm64.tar.gz",
+          "sha256": "296e1cac3c68912c8d77bbaea9a51b2c19aecf67173b7d2d1ff52d6ab4c5d8de",
+          "size": 8759371,
+          "copy": {
+            "url": "https://github.com/hybridgroup/llama-cpp-builder/releases/download/v0.6.0/llama-v0.6.0-bin-ubuntu-cpu-arm64.tar.gz"
+          }
+        }
+      ]
+    }
+  ],
+  "packages": {
+    "nuget-cpu": {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/1.31.1/microsoft.ml.onnxruntime.1.31.1.nupkg",
+      "sha512_base64": "QvE8+JyhEccfOL7Oz1m+cSXZGYd4QK7/BtsdoCan0eaF2qqgOSVDV/H7hN5D5JJGesJ5vINCDLDVdHLnO0xjJw==",
+      "size": 159626394
+    },
+    "nuget-gpu-linux": {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.linux/1.31.1/microsoft.ml.onnxruntime.gpu.linux.1.31.1.nupkg",
+      "sha512_base64": "iB4gKnPUwfeJN01l5Yeuz40Uy1IM/8v1pj/DTrvslbqYNsMEBhw4Mp8LcJgDAGo7zkLlkSFqgJCV9zWXkMgdjQ==",
+      "size": 244926281
+    }
+  },
+  "mtime": "2026-10-23T00:00:00Z"
+}
